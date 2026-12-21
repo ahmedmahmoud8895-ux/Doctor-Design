@@ -6,11 +6,13 @@
 <title>Doctor Design | طلب تصميم مطبخ</title><link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="top"><div class="brand"><img src="assets/logo.svg" alt="Doctor Design"><div><b>Doctor Design</b><small>It's all about precision</small></div></div><span class="tag">KITCHEN STUDIO</span></header>
+<header class="top"><button id="homeBack" class="home-back" type="button" hidden>← الرئيسية</button><div class="brand"><img src="assets/logo.svg" alt="Doctor Design"><div><b>Doctor Design</b><small>It's all about precision</small></div></div><span class="tag">KITCHEN STUDIO</span></header>
 <main class="shell">
-<section class="intro"><span class="eyebrow">LET'S DESIGN YOUR KITCHEN</span><h1>مطبخك يبدأ من هنا</h1><p>جاوب على الخطوات التالية وسنساعدك في تجهيز تفاصيل مطبخك بدقة.</p></section>
-<div class="progress"><div class="progress-line"><i id="progressFill"></i></div><div class="steps-label" id="stepLabel">الخطوة 1 من 6</div></div><div class="autosave" id="autosaveStatus"><span class="save-dot"></span> يتم حفظ بياناتك تلقائيًا على هذا الجهاز</div>
-<form id="kitchenForm">
+<section id="homePage" class="home-page"><div class="home-hero"><span class="eyebrow">DOCTOR DESIGN · REQUEST YOUR PROJECT</span><h1>ابدأ مشروعك معنا</h1><p>اختار الوحدة اللي محتاج تنفذها، وسجّل تفاصيل طلبك بسهولة.</p><small>IT’S ALL ABOUT PRECISION</small></div><h2 class="home-title">ماذا ترغب في تنفيذه؟</h2><div class="service-grid"><button class="service-card" data-service="kitchen"><span class="service-icon">01</span><b>المطابخ</b><small>تصميم وتنفيذ المطابخ</small></button><button class="service-card" data-service="tv"><span class="service-icon">02</span><b>مكتبات الشاشة</b><small>وحدات التلفزيون والمكتبات</small></button><button class="service-card" data-service="bathroom"><span class="service-icon">03</span><b>وحدات الحمام</b><small>وحدات الأحواض والتخزين</small></button><button class="service-card" data-service="dressing"><span class="service-icon">04</span><b>الدريسنج روم</b><small>غرف الملابس والتخزين</small></button></div><p class="home-foot">اختر القسم للبدء في تسجيل طلب التنفيذ.</p></section>
+<section id="genericPage" class="generic-page" hidden></section>
+<section class="intro app-content"><span class="eyebrow">LET'S DESIGN YOUR KITCHEN</span><h1>مطبخك يبدأ من هنا</h1><p>جاوب على الخطوات التالية وسنساعدك في تجهيز تفاصيل مطبخك بدقة.</p></section>
+<div class="progress app-content"><div class="progress-line"><i id="progressFill"></i></div><div class="steps-label" id="stepLabel">الخطوة 1 من 6</div></div><div class="autosave app-content" id="autosaveStatus"><span class="save-dot"></span> يتم حفظ بياناتك تلقائيًا على هذا الجهاز</div>
+<form id="kitchenForm" class="app-content">
 <section class="panel step active" data-step="0"><div class="panel-head"><span>01</span><div><h2>بيانات العميل</h2><p>بيانات التواصل ومعلومات المشروع</p></div></div>
 <div class="grid"><label>اسم العميل *<input name="name" required placeholder="الاسم بالكامل"></label><label>رقم الهاتف *<input name="phone" required type="tel" placeholder="01xxxxxxxxx"></label>
 <label>المحافظة *<select name="governorate" id="governorate" required><option value="">اختر المحافظة</option></select></label>
@@ -37,5 +39,5 @@
 <div class="send-note">ملاحظة مهمة: واتساب لا يسمح للموقع بإرفاق الصور والفيديو تلقائيًا عبر رابط الرسالة. بعد فتح المحادثة، يرجى إرفاق الملفات يدويًا وإرسالها مع الطلب.</div>
 </section>
 <div class="nav"><button type="button" class="btn ghost" id="prev" disabled>السابق</button><button type="button" class="btn primary" id="next">التالي <span>←</span></button><button type="submit" class="btn primary" id="send" hidden>إرسال الطلب عبر واتساب</button></div>
-</form><footer>© Doctor Design · It's all about precision</footer>
+</form><footer class="app-content">© Doctor Design · It's all about precision</footer>
 </main><script src="app.js"></script></body></html>
