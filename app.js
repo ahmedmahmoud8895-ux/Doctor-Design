@@ -72,3 +72,5 @@ async function shareRequestImage(lines,mode){
  window.open('https://wa.me/201007600838?text='+encodeURIComponent(msg),'_blank','noopener');
 }
 goHome();
+
+$form.onsubmit=async e=>{e.preventDefault();if(!$('#agree').checked){$('#agree').reportValidity();return}const rows=summary().split('\n').filter(Boolean).map(line=>{const i=line.indexOf(':');return i>0?[line.slice(0,i),line.slice(i+1).trim()]:['',line]});rows.unshift(['رقم الطلب','يُحدد عند مراجعة المصنع']);await shareRequestImage(rows,'kitchen')};
