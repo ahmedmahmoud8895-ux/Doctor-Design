@@ -25,3 +25,50 @@ $('#next').onclick=()=>{for(const el of steps[current].querySelectorAll('[requir
 $form.addEventListener('input',e=>{if(e.target.matches('.custom-size input,[data-choice-detail]'))updateOptionCard(e.target.closest('.option-card'));saveDraft();if(current===5)buildReview()});
 $form.addEventListener('change',e=>{if(e.target.type==='file'){const id=e.target.name==='materialPhoto'?'materialFiles':'measureFiles';const el=document.getElementById(id);if(el)el.textContent=[...e.target.files].map(f=>f.name).join('، ')||'لم يتم اختيار ملفات'}saveDraft();if(current===5)buildReview()});
 $form.onsubmit=e=>{e.preventDefault();if(!$('#agree').checked){$('#agree').reportValidity();return}const message=summary()+'\n\nتنبيه: يرجى إرفاق الصور والفيديو يدويًا في محادثة واتساب.';window.open('https://wa.me/201007600838?text='+encodeURIComponent(message),'_blank','noopener')};showStep(0);
+
+// Multi-service request experience and single-image WhatsApp handoff
+const serviceNames={kitchen:'طلب تنفيذ مطبخ',tv:'طلب تنفيذ مكتبة شاشة',bathroom:'طلب تنفيذ وحدة حمام',dressing:'طلب تنفيذ دريسنج روم'};
+const serviceFields={
+ tv:[['عرض الحائط (سم)','wallWidth'],['ارتفاع الحائط (سم)','wallHeight'],['عرض الشاشة (بوصة)','screenSize'],['طول الوحدة السفلية (سم)','unitWidth'],['نوع الوحدة','unitType','select',['معلقة','أرضية','مجمعة','حسب تصميم خاص']]],
+ bathroom:[['عرض الوحدة (سم)','unitWidth'],['ارتفاع الوحدة (سم)','unitHeight'],['عمق الوحدة (سم)','unitDepth'],['نوع الحوض','basin','select',['مدمج','فوق الرخامة','حوضين','بدون حوض']]],
+ dressing:[['عرض المساحة (سم)','spaceWidth'],['ارتفاع المساحة (سم)','spaceHeight'],['عمق الدريسنج (سم)','spaceDepth'],['نوع الأبواب','doors','select',['مفتوح بدون أبواب','مفصلية','جرار','مزيج']]],
+};
+const serviceDetails={
+ tv:'حدد أبعاد الحائط والشاشة، وطبيعة المكتبة والوحدات المطلوبة.',
+ bathroom:'حدد أبعاد الوحدة ومواصفات الحوض والتخزين.',
+ dressing:'حدد أبعاد المساحة وتقسيمات التخزين والأبواب.'
+};
+function activateMode(mode){
+ document.body.classList.add('mode-active');
+ $('#homePage').hidden=true;$('#genericPage').hidden=true;
+ document.querySelectorAll('.app-content').forEach(el=>el.hidden=mode!=='kitchen');
+ $('#homeBack').hidden=false;
+ if(mode==='kitchen'){document.querySelector('.intro h1').textContent='طلب تنفيذ مطبخك';document.querySelector('.intro p').textContent='سجّل بيانات ومقاسات مطبخك بالتفصيل.';showStep(0);return}
+ renderGeneric(mode);
+}
+function renderGeneric(mode){
+ const root=$('#genericPage');root.hidden=false;const fields=serviceFields[mode]||[];
+ root.innerHTML='<div class="generic-head"><button type="button" class="btn ghost" id="genericBack">رجوع للأقسام</button><span class="eyebrow">DOCTOR DESIGN · REQUEST FORM</span><h1>'+serviceNames[mode]+'</h1><p>'+serviceDetails[mode]+'</p></div><form id="genericForm" class="generic-form"><h2>بيانات العميل</h2><div class="generic-grid"><label>اسم العميل *<input name="name" required></label><label>رقم الهاتف *<input name="phone" type="tel" required></label><label>المحافظة *<input name="governorate" required></label><label>المركز / المدينة *<input name="center" required></label><label class="wide">العنوان بالتفصيل<input name="address"></label></div><h2>المقاسات والتفاصيل</h2><p class="hint">أدخل المقاسات بالسنتيمتر، ويمكنك ترك أي مقاس غير متاح حاليًا.</p><div class="generic-grid">'+fields.map(f=>'<label>'+f[0]+(f[2]==='select'?'<select name="'+f[1]+'"><option value="">اختر</option>'+f[3].map(v=>'<option>'+v+'</option>').join('')+'</select>':'<input name="'+f[1]+'" type="number" min="0" placeholder="سم">')+'</label>').join('')+'<label class="wide">وصف الوحدة والتقسيمات المطلوبة<textarea name="description" rows="3" placeholder="اكتب تفاصيل التصميم المطلوب..."></textarea></label></div><h2>الخامات والتشطيبات</h2><div class="generic-grid"><label>الخامة أو نوع التشطيب<input name="material" placeholder="مثال: HPL / بولي لاك / خشابي"></label><label>اللون المطلوب<input name="color" placeholder="اكتب اللون أو درجته"></label><label class="wide">الإكسسوارات والتجهيزات<input name="accessories" placeholder="الأدراج، الأرفف، الإضاءة..."></label></div><h2>المرفقات والملاحظات</h2><label class="wide">صور المكان أو التصميم<input name="photos" type="file" accept="image/*" multiple></label><label class="wide">فيديو توضيحي<input name="video" type="file" accept="video/*"></label><label class="wide">ملاحظات إضافية<textarea name="notes" rows="3"></textarea></label><label class="agree"><input type="checkbox" name="agree" required> أقر بمراجعة البيانات والموافقة على إرسال طلب التنفيذ.</label><p class="send-note">بعد إنشاء صورة الطلب، اختر واتساب من قائمة المشاركة. قد تحتاج لإرفاق الصور والفيديو يدويًا داخل المحادثة.</p><button class="btn primary" type="submit">إنشاء صورة الطلب ومشاركتها عبر واتساب</button></form>';
+ $('#genericBack').onclick=goHome;
+ $('#genericForm').onsubmit=async e=>{e.preventDefault();const f=e.currentTarget;if(!f.reportValidity())return;const data=Object.fromEntries(new FormData(f).entries());const lines=[['نوع الطلب',serviceNames[mode]],['اسم العميل',data.name],['رقم الهاتف',data.phone],['المحافظة',data.governorate],['المركز / المدينة',data.center],['العنوان',data.address],...fields.map(x=>[x[0],data[x[1]]]),['وصف الوحدة',data.description],['الخامة',data.material],['اللون',data.color],['الإكسسوارات',data.accessories],['الصور',f.elements.photos.files.length+' ملف'],['الفيديو',f.elements.video.files.length?'مرفق':'لا يوجد'],['ملاحظات',data.notes]];
+ await shareRequestImage(lines,mode);
+ };
+}
+function goHome(){document.body.classList.remove('mode-active');$('#homePage').hidden=false;$('#genericPage').hidden=true;document.querySelectorAll('.app-content').forEach(el=>el.hidden=true);$('#homeBack').hidden=true}
+$('#homeBack').onclick=goHome;
+document.querySelectorAll('[data-service]').forEach(b=>b.addEventListener('click',()=>activateMode(b.dataset.service)));
+async function shareRequestImage(lines,mode){
+ const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');const width=1200,pad=76,lineH=62,usable=width-pad*2;ctx.font='32px Arial';const wrapped=[];
+ for(const [k,v] of lines){const text=k+' : '+(v||'—');let words=text.split(' '),line='';for(const word of words){const test=line?line+' '+word:word;if(ctx.measureText(test).width>usable-40&&line){wrapped.push(line);line=word}else line=test}wrapped.push(line);wrapped.push('')}
+ const height=Math.max(1100,330+wrapped.length*lineH+130);canvas.width=width;canvas.height=height;
+ ctx.fillStyle='#f6f2ed';ctx.fillRect(0,0,width,height);ctx.fillStyle='#25180f';ctx.fillRect(0,0,width,250);ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='bold 54px Arial';ctx.fillText('DOCTOR DESIGN',width/2,100);ctx.font='26px Arial';ctx.fillText("IT'S ALL ABOUT PRECISION",width/2,153);ctx.font='bold 38px Arial';ctx.fillText('استمارة طلب تنفيذ',width/2,214);
+ ctx.fillStyle='#a64b19';ctx.fillRect(pad,285,width-pad*2,5);ctx.textAlign='right';ctx.direction='rtl';ctx.fillStyle='#2c241f';ctx.font='30px Arial';let y=365;for(const line of wrapped){if(line){ctx.fillText(line,width-pad,y);y+=lineH}else y+=16}
+ ctx.fillStyle='#a64b19';ctx.fillRect(pad,height-105,width-pad*2,3);ctx.fillStyle='#66584e';ctx.textAlign='center';ctx.font='22px Arial';ctx.fillText('Doctor Design · Request for execution',width/2,height-55);
+ const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!blob){alert('تعذر إنشاء الصورة. حاول مرة أخرى.');return}
+ const file=new File([blob],'Doctor-Design-Request.png',{type:'image/png'});
+ if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'طلب تنفيذ - Doctor Design',text:'استمارة طلب التنفيذ من Doctor Design'});return}catch(err){if(err.name==='AbortError')return}}
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Doctor-Design-Request.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),15000);
+ const msg='طلب تنفيذ جديد - Doctor Design. تم تنزيل صورة الطلب؛ يرجى إرفاق الصورة من التنزيلات وإرسالها مع أي صور أو فيديو للمكان.';
+ window.open('https://wa.me/201007600838?text='+encodeURIComponent(msg),'_blank','noopener');
+}
+goHome();
