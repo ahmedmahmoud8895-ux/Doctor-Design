@@ -39,3 +39,15 @@
 .generic-form .hint{line-height:1.8}
 .finish-grid label{display:grid;gap:7px}
 @media(max-width:650px){.pick-grid{grid-template-columns:1fr}.finish-grid{grid-template-columns:1fr}}
+
+/* Short guided steps for every service */
+.generic-progress{max-width:420px;margin-top:18px}
+.generic-form{gap:14px}
+.generic-step{display:none;animation:appear .22s ease}
+.generic-step.active{display:grid;gap:13px}
+.generic-step h2{margin-top:0}
+.generic-nav{display:flex;gap:10px;justify-content:space-between;padding-top:8px}
+.generic-nav .btn{flex:1}
+.generic-review{max-height:360px;overflow:auto;line-height:1.8}
+.generic-step .pick-grid{margin-top:8px}
+@media(max-width:650px){.generic-nav{position:sticky;bottom:8px;background:#fff;padding:9px;border:1px solid var(--line);border-radius:12px;box-shadow:0 5px 20px #24160e18}.generic-nav .btn{padding:11px 8px;font-size:12px}}
